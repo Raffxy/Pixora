@@ -1,0 +1,16 @@
+{
+  "name": "pixora",
+  "version": "1.0.0",
+  "description": "Pixora Photobooth Web App",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./assets/css/input.css -o ./assets/css/style.css --watch",
+    "build": "npx @tailwindcss/cli -i ./assets/css/input.css -o ./assets/css/style.css --minify"
+  },
+  "keywords": ["photobooth", "pixora", "genz", "aesthetic"],
+  "author": "Pixora",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.3.0"
+  }
+}

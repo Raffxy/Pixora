@@ -1,0 +1,21 @@
+{
+  "name": "Dreamy Purple 3",
+  "photoCount": 3,
+  "canvasWidth": 600,
+  "canvasHeight": 1800,
+  "backgroundColor": "#f5f0ff",
+  "slots": [
+    { "x": 60, "y": 80,  "width": 480, "height": 460 },
+    { "x": 60, "y": 580, "width": 480, "height": 460 },
+    { "x": 60, "y": 1080,"width": 480, "height": 460 }
+  ],
+  "text": {
+    "x": 300,
+    "y": 1620,
+    "fontSize": 30,
+    "color": "#C084FC",
+    "fontFamily": "Pacifico",
+    "default": "Dream Big ✨",
+    "textAlign": "center"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Aesthetic Grid 4",
+  "photoCount": 4,
+  "canvasWidth": 600,
+  "canvasHeight": 1300,
+  "backgroundColor": "#fef9ff",
+  "slots": [
+    { "x": 30,  "y": 30,  "width": 255, "height": 255 },
+    { "x": 315, "y": 30,  "width": 255, "height": 255 },
+    { "x": 30,  "y": 315, "width": 255, "height": 255 },
+    { "x": 315, "y": 315, "width": 255, "height": 255 }
+  ],
+  "text": {
+    "x": 300,
+    "y": 640,
+    "fontSize": 32,
+    "color": "#FF9BD2",
+    "fontFamily": "Outfit",
+    "default": "Mood ✨",
+    "textAlign": "center"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Korean Pink 2",
+  "photoCount": 2,
+  "canvasWidth": 600,
+  "canvasHeight": 1400,
+  "backgroundColor": "#fff0f8",
+  "slots": [
+    { "x": 60, "y": 100, "width": 480, "height": 520 },
+    { "x": 60, "y": 660, "width": 480, "height": 520 }
+  ],
+  "text": {
+    "x": 300,
+    "y": 1250,
+    "fontSize": 32,
+    "color": "#FF9BD2",
+    "fontFamily": "Dancing Script",
+    "default": "Pixora ✨",
+    "textAlign": "center"
+  }
+}

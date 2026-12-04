@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────
+   PIXORA DESIGN SYSTEM — Tailwind v4 CSS-First Config
+   ───────────────────────────────────────────────────── */
+
+@theme {
+  /* Colors */
+  --color-pixora-pink:    #FF9BD2;
+  --color-pixora-purple:  #C084FC;
+  --color-pixora-skyblue: #7DD3FC;
+
+  --color-pixora-light-bg:             #FFF8FC;
+  --color-pixora-light-card:           #FFFFFF;
+  --color-pixora-light-text-primary:   #1E293B;
+  --color-pixora-light-text-secondary: #64748B;
+
+  --color-pixora-dark-bg:              #0F172A;
+  --color-pixora-dark-card:            #1E293B;
+  --color-pixora-dark-text-primary:    #F8FAFC;
+  --color-pixora-dark-text-secondary:  #CBD5E1;
+
+  /* Fonts */
+  --font-poppins:  "Poppins", sans-serif;
+  --font-outfit:   "Outfit", sans-serif;
+  --font-nunito:   "Nunito", sans-serif;
+  --font-fredoka:  "Fredoka", sans-serif;
+}
+
+/* ─── Base ─── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-poppins);
+  background-color: #FFF8FC;
+  color: #1E293B;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark body {
+  background-color: #0F172A;
+  color: #F8FAFC;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C084FC; border-radius: 99px; }
+
+/* ─────────────────────────────────────────────────────
+   REUSABLE COMPONENTS
+   ───────────────────────────────────────────────────── */
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+html.dark .glass-card {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(51, 65, 85, 0.5);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #FF9BD2, #C084FC, #7DD3FC);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Primary button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FF9BD2, #C084FC);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-family: var(--font-poppins);
+  transition: all 0.25s ease;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  box-shadow: 0 8px 24px rgba(192, 132, 252, 0.45);
+  transform: scale(1.04);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secondary button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #1E293B;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  border: 1.5px solid #e2e8f0;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-secondary:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transform: scale(1.04);
+}
+html.dark .btn-secondary {
+  background: #1E293B;
+  color: #F8FAFC;
+  border-color: #334155;
+}
+
+/* ─────────────────────────────────────────────────────
+   ANIMATIONS
+   ───────────────────────────────────────────────────── */
+
+/* Floating blob animation */
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(28px, -42px) scale(1.08); }
+  66%       { transform: translate(-18px, 18px) scale(0.93); }
+}
+.animate-blob { animation: blob 8s infinite ease-in-out; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+
+/* Floating animation (photostrip) */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(3deg); }
+  50%       { transform: translateY(-14px) rotate(3deg); }
+}
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInUp { animation: fadeInUp 0.7s ease forwards; }
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.4); }
+  50%       { box-shadow: 0 0 0 12px rgba(192, 132, 252, 0); }
+}
+.animate-pulse-glow { animation: pulseGlow 2s infinite; }
+
+/* ─────────────────────────────────────────────────────
+   EDITOR SPECIFIC
+   ───────────────────────────────────────────────────── */
+
+/* Active sidebar tab */
+.tab-btn.active {
+  background: linear-gradient(135deg, #FF9BD2, #C084FC);
+  color: #ffffff;
+}
+
+/* Active filter button */
+.filter-btn--active {
+  border-color: #C084FC !important;
+  background-color: #f3e8ff !important;
+  color: #7c3aed;
+}
+html.dark .filter-btn--active {
+  background-color: rgba(59, 32, 96, 0.5) !important;
+  color: #d8b4fe;
+}
+
+/* Canvas wrapper */
+#canvasWrapper canvas {
+  border-radius: 1.25rem !important;
+  box-shadow: 0 8px 40px rgba(192, 132, 252, 0.2);
+}
+
+/* Countdown overlay */
+#countdownOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 1rem;
+  z-index: 20;
+}
+
+/* ─────────────────────────────────────────────────────
+   TAILWIND UTILITY BRIDGE (for classes used in PHP templates)
+   ───────────────────────────────────────────────────── */
+
+/* These ensure Tailwind's JIT doesn't purge classes used dynamically in PHP */
+.from-pixora-pink   { --tw-gradient-from: #FF9BD2; }
+.to-pixora-purple   { --tw-gradient-to: #C084FC; }
+.to-pixora-skyblue  { --tw-gradient-to: #7DD3FC; }
+.text-pixora-pink   { color: #FF9BD2; }
+.text-pixora-purple { color: #C084FC; }
+.bg-pixora-light-bg { background-color: #FFF8FC; }
+.bg-pixora-dark-bg  { background-color: #0F172A; }
+.bg-pixora-dark-card{ background-color: #1E293B; }
+.text-pixora-light-text-primary   { color: #1E293B; }
+.text-pixora-light-text-secondary { color: #64748B; }
+.text-pixora-dark-text-primary    { color: #F8FAFC; }
+.text-pixora-dark-text-secondary  { color: #CBD5E1; }
+.font-poppins  { font-family: var(--font-poppins); }
+.font-outfit   { font-family: var(--font-outfit); }
+.font-nunito   { font-family: var(--font-nunito); }
+.font-fredoka  { font-family: var(--font-fredoka); }
+
+/* Focus ring colors */
+.focus\:ring-pixora-purple:focus { --tw-ring-color: #C084FC; }
+.focus\:ring-pixora-pink:focus   { --tw-ring-color: #FF9BD2; }
+.accent-purple-500 { accent-color: #a855f7; }
+
+/* ─────────────────────────────────────────────────────
+   RESPONSIVE UTILITIES
+   ───────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .glass-card { border-radius: 1.5rem; }
+}
+
+/* ─────────────────────────────────────────────────────
+   DARK MODE OVERRIDES
+   ───────────────────────────────────────────────────── */
+html.dark .bg-white\/70     { background-color: rgba(30,41,59,0.7); }
+html.dark .bg-white\/80     { background-color: rgba(30,41,59,0.8); }
+html.dark .border-gray-100  { border-color: #334155; }
+html.dark .border-gray-200  { border-color: #334155; }
+html.dark .text-gray-500    { color: #94a3b8; }
+html.dark .text-gray-400    { color: #64748b; }
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color-scheme: dark;
+}

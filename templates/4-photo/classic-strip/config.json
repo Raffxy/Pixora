@@ -1,0 +1,22 @@
+{
+  "name": "Classic Strip 4",
+  "photoCount": 4,
+  "canvasWidth": 600,
+  "canvasHeight": 2200,
+  "backgroundColor": "#ffffff",
+  "slots": [
+    { "x": 60, "y": 80,   "width": 480, "height": 420 },
+    { "x": 60, "y": 540,  "width": 480, "height": 420 },
+    { "x": 60, "y": 1000, "width": 480, "height": 420 },
+    { "x": 60, "y": 1460, "width": 480, "height": 420 }
+  ],
+  "text": {
+    "x": 300,
+    "y": 2020,
+    "fontSize": 36,
+    "color": "#1E293B",
+    "fontFamily": "Fredoka",
+    "default": "Best Memories 📸",
+    "textAlign": "center"
+  }
+}
